@@ -1,0 +1,76 @@
+{
+  "name": "convex-poppy",
+  "version": "0.1.0",
+  "description": "Personal Agent Protocol (Poppy 1.0) discovery and RFC 9728 OAuth metadata for Convex HTTP actions",
+  "keywords": [
+    "convex",
+    "poppy",
+    "personal-agent-protocol",
+    "oauth",
+    "well-known",
+    "rfc9728",
+    "mcp",
+    "http-actions"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/switchfrog/convex-poppy.git"
+  },
+  "homepage": "https://github.com/switchfrog/convex-poppy#readme",
+  "bugs": "https://github.com/switchfrog/convex-poppy/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown src/index.ts --format esm,cjs --dts --clean",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.spec.ts",
+    "conformance": "node scripts/conformance.ts",
+    "test:package": "npm run build && node scripts/pack.ts"
+  },
+  "peerDependencies": {
+    "convex": "^1.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "convex": "1.52.0",
+    "convex-helpers": "0.1.140",
+    "hono": "5.0.4",
+    "tsdown": "0.23.11",
+    "typescript": "7.1.2"
+  },
+  "dependencies": {
+    "poppy-core": "^0.1.0"
+  },
+  "module": "./dist/index.mjs",
+  "overrides": {
+    "convex-helpers": {
+      "hono": "$hono"
+    }
+  }
+}

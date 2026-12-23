@@ -1,0 +1,11 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "convex-poppy",
+  "description": "Serve Personal Agent Protocol (Poppy 1.0) discovery (/.well-known/poppy.json) and RFC 9728 OAuth protected-resource metadata from Convex HTTP actions.",
+  "excludeFolders": [".github", "consumer", "dist", "scripts", "tests"],
+  "rules": [
+    "Register Poppy routes in convex/http.ts before any pathPrefix catch-all, and never put secrets in PoppyOptions.",
+    "Agents fetch /.well-known/* at your public HTTPS origin root; attach a custom domain to Convex or run createPoppyHandler on your front tier.",
+    "Allowlist exact public hosts without a scheme, path, or :443."
+  ]
+}
