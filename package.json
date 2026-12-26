@@ -60,8 +60,8 @@
     "@types/node": "26.6.12",
     "convex": "1.52.0",
     "convex-helpers": "0.1.140",
-    "hono": "5.0.4",
-    "tsdown": "0.23.11",
+    "hono": "5.0.5",
+    "tsdown": "0.23.12",
     "typescript": "7.1.2"
   },
   "dependencies": {
